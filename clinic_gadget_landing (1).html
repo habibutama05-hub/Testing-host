@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clynic Gadget - Service & Perbaikan Handphone</title>
+  <meta name="description" content="Clinic Gadget - service, perbaikan, dan upgrade gadget Anda. Booking online, garansi, teknisi profesional.">
+  <style>
+    :root{--bg:#0b0f12;--card:#0f1720;--accent:#0ea5e9;--muted:#9aa7b2;--glass:rgba(255,255,255,0.03)}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,ui-sans-serif,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial;color:#e6f0f6;background:linear-gradient(180deg,#031018 0%, #06121a 100%);-webkit-font-smoothing:antialiased}
+    .container{max-width:980px;margin:32px auto;padding:24px}
+    header{display:flex;align-items:center;gap:18px}
+    .logo{width:84px;height:84px;flex:0 0 84px;border-radius:12px;background:var(--glass);display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,0.6);}
+    .logo img{width:100%;height:100%;object-fit:contain;display:block}
+    h1{font-size:26px;margin:0}
+    p.lead{margin:6px 0 0;color:var(--muted)}
+
+    .hero{display:grid;grid-template-columns:1fr 320px;gap:24px;margin-top:22px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:14px;padding:18px;box-shadow:0 8px 30px rgba(2,6,23,0.6);}
+    .services{display:flex;flex-direction:column;gap:10px}
+    .service{display:flex;align-items:center;gap:12px;padding:10px;border-radius:10px;background:rgba(255,255,255,0.01)}
+    .service strong{display:block}
+    .price{margin-left:auto;color:var(--accent);font-weight:600}
+
+    .book{display:flex;flex-direction:column;gap:12px}
+    .input, .select, .textarea{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:#07111a;color:#eaf6ff}
+    .btn{background:var(--accent);color:#042430;border:none;padding:12px;border-radius:10px;font-weight:700;cursor:pointer}
+    .muted{color:var(--muted);font-size:14px}
+
+    footer{margin-top:26px;color:var(--muted);font-size:13px}
+    @media(max-width:880px){.hero{grid-template-columns:1fr;}.logo{width:68px;height:68px}}
+
+    /* small utilities */
+    .row{display:flex;gap:12px;align-items:center}
+    .chip{padding:6px 10px;border-radius:999px;background:rgba(255,255,255,0.02);font-weight:600}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo card">
+        <!-- Logo image inserted from provided file -->
+        <img src="/mnt/data/logo.jpg" alt="Clinic Gadget Logo">
+      </div>
+      <div>
+        <h1>Clynic Gadget</h1>
+        <p class="lead">Solusi cepat & aman untuk semua masalah gadget — service layar, baterai, water damage, dan lain-lain. Teknisi berpengalaman + garansi.</p>
+      </div>
+    </header>
+
+    <main class="hero">
+      <section class="card">
+        <h2>Kenapa pilih Clynic Gadget?</h2>
+        <p class="muted">Kami fokus pada kualitas, kecepatan, dan transparansi harga. Teknisi tersertifikasi, sparepart original atau high-quality replacement, serta layanan garansi hingga 90 hari.</p>
+
+        <div style="margin-top:14px" class="services">
+          <div class="service">
+            <div>
+              <strong>Ganti Layar</strong>
+              <div class="muted">Penggantian layar & touchscreen</div>
+            </div>
+            <div class="price">Mulai Rp120.000</div>
+          </div>
+
+          <div class="service">
+            <div>
+              <strong>Ganti Baterai</strong>
+              <div class="muted">Baterai baru + pengecekan kesehatan</div>
+            </div>
+            <div class="price">Mulai Rp80.000</div>
+          </div>
+
+          <div class="service">
+            <div>
+              <strong>Water Damage</strong>
+              <div class="muted">Cleaning + penggantian komponen yang rusak</div>
+            </div>
+            <div class="price">Estimasi Rp150.000+</div>
+          </div>
+
+          <div class="service">
+            <div>
+              <strong>Software & Data Recovery</strong>
+              <div class="muted">Update, reset, dan recovery data</div>
+            </div>
+            <div class="price">Mulai Rp100.000</div>
+          </div>
+        </div>
+
+        <hr style="margin:16px 0;border:0;border-top:1px solid rgba(255,255,255,0.03)">
+
+        <h3>Layanan Cepat</h3>
+        <p class="muted">Walk-in atau booking online — kami sediakan estimasi waktu pengerjaan dan laporan kondisi sebelum perbaikan.</p>
+
+        <div style="margin-top:12px" class="row">
+          <div class="chip">Teknisi SERTIFIKAT</div>
+          <div class="chip">Garansi 7-60 hari</div>
+          <div class="chip">Pembayaran: Cash/OVO/GoPay/QR</div>
+        </div>
+      </section>
+
+      <aside class="card">
+        <h3>Booking & Kontak</h3>
+        <form id="bookingForm" class="book" onsubmit="return handleBooking(event)">
+          <input class="input" id="name" placeholder="Nama lengkap" required>
+          <input class="input" id="phone" placeholder="Nomor HP" required>
+          <select id="service" class="select">
+            <option>Ganti Layar</option>
+            <option>Ganti Baterai</option>
+            <option>Water Damage</option>
+            <option>Software & Data Recovery</option>
+          </select>
+          <textarea id="note" class="textarea" rows="4" placeholder="Keterangan ringkas (mis. tipe HP, masalah)"></textarea>
+          <button class="btn" type="submit">Kirim Booking</button>
+          <div id="msg" class="muted"></div>
+        </form>
+
+        <hr style="margin:12px 0;border:0;border-top:1px solid rgba(255,255,255,0.03)">
+        <div>
+          <div class="muted">Alamat:</div>
+          <div>Jl. Contoh No.12, Kota Anda</div>
+          <div style="margin-top:8px">Telepon: <strong>0812-3456-7890</strong></div>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+        <div>
+          <strong>Clinic Gadget</strong><div class="muted">&nbsp;•&nbsp;Service profesional untuk semua merk</div>
+        </div>
+        <div class="muted">© <span id="year"></span> Clinic Gadget — Semua hak dilindungi</div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function handleBooking(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const service = document.getElementById('service').value;
+      const note = document.getElementById('note').value.trim();
+
+      // contoh: kirim ke endpoint API (ganti URL saat deploy)
+      console.log('Booking:', {name, phone, service, note});
+      const msg = document.getElementById('msg');
+      msg.textContent = 'Terima kasih, booking Anda telah diterima. Kami akan menghubungi via nomor HP.';
+      msg.style.color = '#9ee7ff';
+      // reset form
+      e.target.reset();
+
+      return false;
+    }
+  </script>
+
+  <!--
+    Petunjuk deploy:
+    - Simpan file ini sebagai clinic-gadget-landing.html
+    - Letakkan logo pada folder yang sama dengan nama "logo.jpg" atau ganti path <img src="..."> sesuai lokasi Anda.
+    - Untuk menerima booking secara nyata, hubungkan form ke backend/endpoint API.
+  -->
+</body>
+</html>
